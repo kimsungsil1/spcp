@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPCP | Premium Permanent Make-up Academy</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #aa8c2c;
+            --black: #0a0a0a;
+            --dark-gray: #1f1f1f;
+            --white: #ffffff;
+            --light-gray: #f4f4f4;
+            --text-serif: 'Playfair Display', serif;
+            --text-sans: 'Noto Sans KR', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            font-family: var(--text-sans);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- Typography --- */
+        h1, h2, h3 { font-family: var(--text-serif); letter-spacing: -0.5px; }
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+        .section-subtitle {
+            text-align: center;
+            font-size: 1rem;
+            color: #888;
+            margin-bottom: 4rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.4s;
+            background: transparent;
+        }
+        
+        header.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            padding: 15px 50px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: var(--text-serif);
+            color: var(--white);
+            letter-spacing: 2px;
+        }
+        .logo span { color: var(--gold); }
+
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--gold);
+            transition: 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1522337660859-02fbefca4702?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax Effect */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            background: linear-gradient(to right, #fff, #ccc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .btn-gold {
+            padding: 15px 40px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            background: transparent;
+            font-size: 1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.4s;
+            letter-spacing: 2px;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold);
+            color: var(--black);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* --- About Section --- */
+        .about { padding: 120px 10%; background-color: var(--black); }
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-img {
+            position: relative;
+        }
+        .about-img img {
+            width: 100%;
+            filter: grayscale(100%);
+            transition: 0.5s;
+        }
+        .about-img:hover img { filter: grayscale(0%); }
+        .about-img::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            border: 1px solid var(--gold);
+            z-index: -1;
+        }
+        
+        .about-text h3 { color: var(--gold); margin-bottom: 20px; font-size: 2rem; }
+        .about-text p { color: #ccc; margin-bottom: 20px; font-weight: 300; }
+
+        /* --- Curriculum Section (Cards) --- */
+        .curriculum { padding: 120px 10%; background-color: var(--dark-gray); }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .course-card {
+            background: var(--black);
+            padding: 40px;
+            border: 1px solid #333;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .course-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+        }
+        .course-card h4 {
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+        .course-card p { font-size: 0.9rem; color: #aaa; margin-bottom: 20px; }
+        .course-card .price {
+            font-family: var(--text-serif);
+            color: var(--gold);
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+        .course-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: var(--gold);
+            transition: 0.4s;
+        }
+        .course-card:hover::after { width: 100%; }
+
+        /* --- Gallery / Portfolio --- */
+        .gallery { padding: 120px 0; background-color: var(--black); }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+        .gallery-item {
+            height: 350px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+        .gallery-item:hover img { transform: scale(1.1); opacity: 0.4; }
+        .overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--gold);
+            opacity: 0;
+            transition: 0.3s;
+            text-align: center;
+        }
+        .gallery-item:hover .overlay { opacity: 1; }
+
+        /* --- Contact Section --- */
+        .contact {
+            padding: 100px 10%;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            text-align: center;
+        }
+        .contact-info {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(10,10,10, 0.8);
+            padding: 50px;
+            border: 1px solid var(--gold);
+            backdrop-filter: blur(5px);
+        }
+        .contact-item { margin: 20px 0; }
+        .contact-item i { color: var(--gold); font-size: 1.5rem; margin-bottom: 10px; display: block; }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #000;
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid #222;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .about-container { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-links { display: none; } /* Simple hide for mobile for this demo */
+        }
+    </style>
+</head>
+<body>
+
+    <header id="navbar">
+        <div class="logo">SPCP <span>.</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#curriculum">Class</a></li>
+                <li><a href="#gallery">Portfolio</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div data-aos="fade-up" data-aos-duration="1500">
+            <p>THE ART OF PERMANENT MAKEUP</p>
+            <h1>BEYOND<br>PERFECTION</h1>
+            <a href="#contact"><button class="btn-gold">CONSULTATION</button></a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="section-title" data-aos="fade-up">SPCP PHILOSOPHY</div>
+        <div class="section-subtitle" data-aos="fade-up">Only for the Professional</div>
+        
+        <div class="about-container">
+            <div class="about-img" data-aos="fade-right">
+                <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="SPCP Academy Interior">
+            </div>
+            <div class="about-text" data-aos="fade-left">
+                <h3>독보적인 기술, 완벽한 결과</h3>
+                <p>
+                    SPCP는 단순한 반영구 화장 기술을 넘어, 고객의 얼굴에 숨겨진 아름다움을 찾아내는 예술을 지향합니다. 
+                    수만 건의 임상 경험과 SPCP만의 독자적인 하이엔드 테크닉을 전수합니다.
+                </p>
+                <p>
+                    타협하지 않는 퀄리티, 1:1 밀착 케어, 졸업 후 창업 컨설팅까지.
+                    진정한 뷰티 마스터가 되는 길, SPCP가 함께합니다.
+                </p>
+                <br>
+                <a href="#curriculum" style="color:var(--gold); border-bottom:1px solid var(--gold);">VIEW CURRICULUM</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="curriculum" class="curriculum">
+        <h2 class="section-title" data-aos="fade-up">CURRICULUM</h2>
+        <p class="section-subtitle" data-aos="fade-up">Master Course Roadmap</p>
+
+        <div class="card-grid">
+            <div class="course-card" data-aos="fade-up" data-aos-delay="100">
+                <h4>BASIC COURSE</h4>
+                <p>피부학 이론부터 머신 사용법, 기초 디자인 드로잉까지. 반영구 화장의 기본기를 탄탄하게 다지는 정규 과정입니다.</p>
+                <div class="price">Level 01. Foundation</div>
+            </div>
+            <div class="course-card" data-aos="fade-up" data-aos-delay="200">
+                <h4>ADVANCED TECH</h4>
+                <p>엠보, 수지, 콤보 기법 심화 학습. 다양한 눈썹 결 표현과 아이라인, 입술 등 심화 테크닉을 마스터합니다.</p>
+                <div class="price">Level 02. Expert</div>
+            </div>
+            <div class="course-card" data-aos="fade-up" data-aos-delay="300">
+                <h4>MASTER CLASS</h4>
+                <p>실전 데모 실습 위주. 색소 배합 노하우, 컴플레인 대처, 창업 마케팅 및 사진 보정법 등 원장님을 위한 과정.</p>
+                <div class="price">Level 03. Master</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <h2 class="section-title" data-aos="fade-up">PORTFOLIO</h2>
+        <p class="section-subtitle" data-aos="fade-up">Our Signature Works</p>
+        
+        <div class="gallery-grid">
+             <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1588510702297-5c0a651cfd69?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Work 1">
+                <div class="overlay"><h3>Natural Brows</h3></div>
+            </div>
+             <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Work 2">
+                <div class="overlay"><h3>Academy Vibe</h3></div>
+            </div>
+             <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1595476103518-3c8bed0a14e1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Work 3">
+                <div class="overlay"><h3>Lip Tint</h3></div>
+            </div>
+             <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Work 4">
+                <div class="overlay"><h3>Signature Line</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="contact-info" data-aos="zoom-in">
+            <h2 class="section-title">CONTACT US</h2>
+            <p style="margin-bottom:30px; color:#ccc;">당신의 새로운 시작을 SPCP가 응원합니다.</p>
+            
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>서울 강남구 청담동 123-45 SPCP 빌딩 2F</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone-alt"></i>
+                <span>02-1234-5678</span>
+            </div>
+            <div class="contact-item">
+                <i class="fab fa-instagram"></i>
+                <span>@spcp_academy_official</span>
+            </div>
+            <br>
+            <button class="btn-gold">카카오톡 상담하기</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 SPCP ACADEMY. All Rights Reserved. Designed by AI.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animation on Scroll
+        AOS.init();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
